@@ -73,3 +73,13 @@ export function updateDeliveryOption(productId, deliveryOptionId){
   saveToStorage();
 }
  
+export function loadCart(fun){
+ const xhr = new XMLHttpRequest();
+
+  xhr.addEventListener('load', ()=>{
+  fun();
+});
+
+ xhr.open('GET', 'https://raw.githubusercontent.com/DilshanNarankotuwa/amazon.JSON/refs/heads/main/products.json');
+ xhr.send();
+}
