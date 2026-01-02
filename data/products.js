@@ -71,8 +71,10 @@ export function loadProductsFetch(){
     });
 
     
+  }).catch(()=>{
+    console.log('Unexpected error.Please try again latter.');
   });
-
+  
   return promise;
 
 }
@@ -97,6 +99,10 @@ export function loadProducts(fun){
 
   fun();
 });
+
+  xhr.addEventListener('error',()=>{
+    console.log('Unexpected error.Please try again latter.');
+  });
 
  xhr.open('GET', 'https://raw.githubusercontent.com/DilshanNarankotuwa/amazon.JSON/refs/heads/main/products.json');
  xhr.send();
